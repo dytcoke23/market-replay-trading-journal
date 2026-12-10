@@ -135,8 +135,7 @@ export function App() {
     </aside>
     <main id="main" className="main">
       <header className="page-header">
-        <div><h1>{view === 'replay' ? 'Market replay' : view === 'journal' ? 'Trading journal' : 'Performance review'}</h1>
-          <p>{view === 'replay' ? 'Practice with historical candles and simulated orders.' : view === 'journal' ? 'Review your closed trades, notes, and chart snapshots.' : 'Study the results of your simulated trades.'}</p></div>
+        <h1>{view === 'replay' ? 'Market replay' : view === 'journal' ? 'Trading journal' : 'Performance review'}</h1>
         {view === 'replay' && <button className="button primary" onClick={() => openDialog('datasets')} disabled={!state || busy}><Plus size={18} /> New replay</button>}
       </header>
       {message && !dialog && !editId && <div className={`notice ${message.error ? 'form-error' : ''}`} role={message.error ? 'alert' : 'status'}>{message.text}</div>}
@@ -147,6 +146,7 @@ export function App() {
         openJournal={() => navigate('journal')} announce={text => setMessage({ text, error: false })}
       />}
       {state && view !== 'replay' && <Journal state={state} view={view} filters={filters} setFilters={setFilters} select={openTrade} />}
+      <footer className="app-footer"><a className="text-link" href="https://www.tradingview.com/">Charts by TradingView</a></footer>
     </main>
     {dialog === 'datasets' && state && <DatasetDialog state={state} errorMessage={message?.error ? message.text : ''} close={() => setDialog(null)}
       create={async (dataset, start) => {
@@ -161,7 +161,7 @@ export function App() {
       }} />}
     {dialog === 'backup' && state && <Dialog title="Backup & restore" close={() => setDialog(null)}>
       <div className="dialog-body form-stack">
-        <p className="dialog-intro">Download a copy of your datasets, replay sessions, and journal entries, including chart snapshots.</p>
+        <p className="dialog-intro">Backups include datasets, sessions, journal entries, and chart snapshots.</p>
         <button className="button secondary" onClick={() => downloadFile('market-replay-backup.json', JSON.stringify(state), 'application/json')}><Database size={16} /> Download JSON backup</button>
         <label>Restore a JSON backup<input type="file" accept=".json,application/json" disabled={restoreReading || busy} onChange={async e => {
           const file = e.target.files?.[0]
@@ -174,7 +174,7 @@ export function App() {
           } finally { setRestoreReading(false) }
         }} /></label>
         {restoreReading && <p role="status">Validating backup…</p>}
-        {restore && <p className="field-help">{restore.sessions.length} replay sessions and {restore.trades.length} closed trades. Restoring will replace the workspace currently saved in this browser.</p>}
+        {restore && <p className="field-help">This backup contains {restore.sessions.length} sessions and {restore.trades.length} closed trades. Restoring replaces the workspace saved in this browser.</p>}
         {backupError && <p className="form-error" role="alert">{backupError}</p>}
         {message?.error && <p className="form-error" role="alert">{message.text}</p>}
         <button className="button primary" disabled={!restore || busy || restoreReading} onClick={async () => {
@@ -273,7 +273,7 @@ function ReplayWorkspace({
           </>}
           <div className="fill-rule"><span>Order type</span><strong>Market</strong></div>
           {pending && <p className="pending" role="status">{pending.kind === 'exit' ? 'Exit' : `${pending.side === 'long' ? 'Long' : 'Short'} entry`} queued for the next candle.</p>}
-          {ended && <p className="field-help">{position ? 'This position remained open at the end of the session.' : 'All candles in this replay have been revealed.'}</p>}
+          {ended && position && <p className="field-help">This position is still open.</p>}
           {ticketError && <p className="form-error" role="alert">{ticketError}</p>}
           <button className="button primary place-order" disabled={orderDisabled}>{position ? 'Close position' : 'Queue market order'}</button>
           <p className="field-help ticket-help">Orders fill at the next candle’s open.</p>
@@ -285,7 +285,7 @@ function ReplayWorkspace({
         {mostRecent && <button className="button secondary compact" disabled={busy} onClick={() => void capture()}><Camera size={16} /> Attach chart to latest trade</button>}
         <button className="text-link" onClick={openJournal}>Open journal <ArrowRight size={16} /></button>
       </div></div>
-      <TradeTable rows={fills.map(trade => ({ trade, symbol: dataset.symbol }))} select={openTrade} empty="Closed trades from this replay will appear here." />
+      <TradeTable rows={fills.map(trade => ({ trade, symbol: dataset.symbol }))} select={openTrade} empty="No closed trades in this session." />
     </section>
   </>
 }

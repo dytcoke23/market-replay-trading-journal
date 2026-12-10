@@ -51,11 +51,11 @@ export function Journal({ state, view, filters, setFilters, select }: {
         <div className="card metric"><span>Average loss</span><strong>{metrics.avgLoss === null ? '—' : price(metrics.avgLoss)}</strong></div>
       </div>
       <section className="card"><div className="section-heading"><h2>Cumulative net P&L</h2><span>Realized · UTC</span></div>
-        {metrics.points.length ? <EquityChart points={metrics.points} /> : <div className="empty-state"><p>Close a trade that matches these filters to populate the chart.</p></div>}
+        {metrics.points.length ? <EquityChart points={metrics.points} /> : <div className="empty-state"><p>{selected ? 'No P&L for these filters.' : 'Close a trade to chart its P&L.'}</p></div>}
       </section>
     </>}
     <section className="card"><div className="section-heading"><h2>Closed trades <span className="count">{rows.length}</span></h2><button className="button secondary compact" disabled={rangesInvalid} onClick={() => downloadFile('journal-trades.csv', tradesCsv(rows), 'text/csv;charset=utf-8')}><Download size={16} /> Export CSV</button></div>
-      <TradeTable rows={rows} select={select} empty={selected ? 'No trades match these filters.' : 'Close a position in Replay to create your first journal entry.'} />
+      <TradeTable rows={rows} select={select} empty={selected ? 'No matching trades.' : 'Close a position in Replay to add a trade.'} />
     </section>
   </div>
 }

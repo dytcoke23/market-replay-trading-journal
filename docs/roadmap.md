@@ -1,18 +1,16 @@
 # 12-week roadmap
 
-The roadmap records the build sequence and the acceptance criteria for v1.
-
-| Week | Milestone | Acceptance |
-| --- | --- | --- |
-| 1 | Foundation | A fresh install starts the TypeScript app, and CI runs lint and type checks. |
-| 2 | Market data | The demo works offline after loading, and the CSV importer identifies malformed rows. |
-| 3 | Chart and cursor | The chart shows only candles at or before the cursor, with volume and UTC timestamps. |
-| 4 | Replay controls | Play, pause, step, speed selection, and session resume work. |
-| 5 | Simulation | Long and short entries and exits fill at the next candle’s open, and net P&L accounts for both fees. |
-| 6 | Order ticket | The ticket distinguishes queued orders, open positions, and the end of a replay. |
-| 7 | Journal | Closing a trade creates an entry with editable notes and tags and a place for a chart snapshot. |
-| 8 | Review | Filters update trade lists, CSV export, win rate, and the cumulative P&L chart. |
-| 9 | Persistence | Reload preserves sessions and pending orders. A versioned JSON backup can restore the complete workspace. |
-| 10 | Usability | Keyboard controls and form errors work. Replay, journal, and review are usable on desktop and mobile. |
-| 11 | Release checks | Automated checks pass, and the demo and CSV walkthroughs are tested in a browser. |
-| 12 | Public release | Source is public under MIT, the repository is tagged `v1.0.0`, and the static demo is deployed. |
+| Week | Deliverable |
+| --- | --- |
+| 1 | Set up the TypeScript app, local dev server, and GitHub Actions checks. |
+| 2 | Add a synthetic dataset and a CSV importer that reports invalid rows and duplicate timestamps. |
+| 3 | Draw price and volume through the selected candle. Show times in UTC. |
+| 4 | Add play, pause, step, and speed controls. Resume a replay at its last saved candle. |
+| 5 | Fill long and short market orders at the next open and apply a fee to each fill. |
+| 6 | Show queued orders and open positions in the ticket, including positions still open when the replay ends. |
+| 7 | Create a journal entry on exit. Add editing for notes and tags and a way to attach the chart. |
+| 8 | Add trade filters, CSV export, win rate, and cumulative realized P&L. |
+| 9 | Save pending orders and other workspace data in IndexedDB. Export and restore the data as JSON. |
+| 10 | Check mobile layouts, keyboard controls, and form errors. |
+| 11 | Test a trade from entry to journal and verify the sample CSV import. |
+| 12 | Publish the source, tag `v1.0.0`, and smoke-test the GitHub Pages demo. |

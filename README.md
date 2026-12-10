@@ -1,53 +1,49 @@
 # Market Replay Trading Journal
 
-Practice trading on historical candles, then review the decisions behind each trade. The free browser app starts with a synthetic market and also accepts your own OHLCV CSV. It uses simulated orders and keeps your datasets, sessions, and journal entries in this browser.
+Replay OHLCV candles, place simulated trades, and keep a journal in your browser.
 
-**[Live demo](https://dytcoke23.github.io/market-replay-trading-journal/)** · **[12-week roadmap](docs/roadmap.md)** · **[Sample CSV](public/sample-ohlcv.csv)**
-
-![Market Replay workspace with the synthetic demo chart paused and the order ticket ready](docs/replay.png)
+[Open the demo](https://dytcoke23.github.io/market-replay-trading-journal/) · [Sample CSV](public/sample-ohlcv.csv) · [12-week roadmap](docs/roadmap.md)
 
 ## Run locally
 
-Requires Node.js 24 and npm.
+Use Node.js 24 and npm.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Open the local URL printed by Vite. To validate a change, run `npm run lint`, `npm run typecheck`, `npm test`, and `npm run build`. GitHub Actions runs the same checks and publishes the production build to GitHub Pages from `main`.
+Open the address Vite prints. Before submitting a change, run `npm run lint`, `npm run typecheck`, `npm test`, and `npm run build`.
 
-## First replay
+## Make a practice trade
 
-1. Use the synthetic dataset that opens by default, or use **New replay** to pick an instrument and starting candle. Use **Next candle** to step manually. **Space** toggles playback and **Right Arrow** steps forward when focus is outside form controls.
-2. Choose **Long** or **Short**, set quantity and fee, and select **Queue market order**. Advance one candle to fill the entry. Select **Close position** and advance again to record the exit.
-3. In **Session trades**, use **Attach chart to latest trade** to save the current revealed chart. Open the resulting journal entry to add notes and tags.
-4. Open **Review** to filter closed trades and inspect cumulative P&L. Use **Backup & restore** to download a full JSON backup or restore it in another browser.
+1. Start with the synthetic demo. Choose **Long** or **Short**, set the quantity and fee, then select **Queue market order**.
+2. Select **Next candle** to fill the entry. Select **Close position**, then advance another candle to fill the exit.
+3. In **Session trades**, optionally attach the current chart to the latest trade. Select **Open entry** to add a note or tag, then use **Review** to see the result.
 
-## Import a dataset
+**Space** toggles playback and **Right Arrow** advances one candle when focus is outside the controls.
 
-Use **New replay → Import CSV**, enter a symbol and timeframe, choose the file, and select **Validate CSV**. Choose a starting candle and select **Start replay**. For the short sample CSV, start at candle 1 so you have room for both fills.
+![Paused synthetic replay with the order ticket and session trade log](docs/replay.png)
+
+## Import OHLCV data
+
+Select **New replay → Import CSV** and enter the symbol and timeframe. Validate the file, pick a starting candle, and start the replay. Use candle 1 with the sample CSV to leave room for both fills.
 
 | Column | Format |
 | --- | --- |
-| `timestamp` | UTC ISO 8601, for example `2025-06-12T09:30:00Z` |
-| `open,high,low,close` | Positive prices, with low and high enclosing open and close |
-| `volume` | A nonnegative number |
+| `timestamp` | UTC ISO 8601, such as `2025-06-12T09:30:00Z` |
+| `open,high,low,close` | Positive prices. The high and low must contain both the open and close. |
+| `volume` | Zero or a positive number |
 
-Each file represents one instrument and timeframe. Include the six headers and at least two candles. The importer sorts candles by timestamp and rejects duplicates. The bundled demo and sample CSV are synthetic.
+Use one instrument and timeframe per file, all six headers, and at least two distinct timestamps. The importer sorts the rows. The sample CSV is synthetic.
 
-## Simulation and review
+## Fills, P&L, and backups
 
-- The starting candle and its history are visible immediately. Playback reveals one additional candle per step.
-- Each order fills at the next candle’s opening price. A session supports one pending market order and one open position. An exit closes the full position. An open position at the end of the dataset stays open and is excluded from realized metrics.
-- Fees apply to both fills as a percentage of trade value. Net realized P&L is the signed price change times quantity minus both fees, expressed in the instrument’s price units. If you combine instruments with different quote currencies, filter by instrument to interpret P&L in its own units.
-- Win rate uses all closed trades as its denominator. Average win and average loss exclude break-even trades. Date filters use the UTC exit date. Journal CSV export uses the active filters.
-- Backups include the versioned workspace and chart snapshots. A validated restore replaces the browser workspace in one transaction. Clearing site data removes saved sessions and journal entries.
-
-## Architecture
-
-React and TypeScript render the workspace. A deterministic replay engine advances the cursor and records fills before the chart receives the newly revealed candles. IndexedDB saves the entire workspace atomically on each change. A revision check protects against one browser tab overwriting another tab’s newer data. Vite builds a static app with no server or API keys.
+- Market orders fill at the next candle’s open. Each session supports one pending order and one open position. The exit closes the full position. Positions still open when the data ends stay out of realized P&L.
+- The fee applies to each fill. Net P&L uses the signed price change times quantity, less both fees. Filter by instrument if trades use different quote currencies.
+- Review uses UTC exit dates. Win rate includes all closed trades in the denominator. Break-even trades are excluded from average wins and losses. The CSV export uses the active filters.
+- IndexedDB stores your data in this browser. Use **Backup & restore** to export a JSON copy with your charts and notes. Restoring replaces the saved workspace. Clearing site data removes it.
 
 ## License
 
-MIT. Candlestick and performance charts use [TradingView Lightweight Charts™](https://www.tradingview.com/) under Apache 2.0. See [NOTICE](public/NOTICE).
+[MIT](LICENSE). Charts use TradingView Lightweight Charts under Apache 2.0. See the [TradingView notice](public/NOTICE) and the [published third-party licenses](https://dytcoke23.github.io/market-replay-trading-journal/THIRD-PARTY-LICENSES.md).

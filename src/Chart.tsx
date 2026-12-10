@@ -9,7 +9,7 @@ const up = '#197950'
 const down = '#c44e3d'
 const chartOptions = {
   autoSize: true,
-  layout: { background: { type: ColorType.Solid, color: '#fffefa' }, textColor: '#68726d', fontFamily: 'system-ui, sans-serif', attributionLogo: true },
+  layout: { background: { type: ColorType.Solid, color: '#fffefa' }, textColor: '#68726d', fontFamily: 'system-ui, sans-serif', attributionLogo: false },
   grid: { vertLines: { color: '#f0f0ea' }, horzLines: { color: '#eeeee8' } },
   rightPriceScale: { borderColor: '#e7e8df' },
   timeScale: { borderColor: '#e7e8df', timeVisible: true, secondsVisible: false, rightOffset: 5 },
